@@ -28,7 +28,9 @@
       rel="stylesheet"
     />
     <style>
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
@@ -253,7 +255,7 @@
             📍 اللوكيشن
           </a>
 
-          <button class="btn btn-secondary" onclick="shareInvite()">
+          <button class="btn btn-secondary" type="button" onclick="shareInvite()">
             📤 مشاركة الدعوة
           </button>
         </div>
@@ -307,16 +309,19 @@
       setInterval(updateCountdown, 1000);
 
       function shareInvite() {
+        const shareData = {
+          title: "دعوة زفاف محمد وندى",
+          text: "نتشرف بدعوتكم لحضور حفل زفافنا (محمد & ندى) — السبت 26 ديسمبر 2026",
+          url: window.location.href,
+        };
+
         if (navigator.share) {
-          navigator.share({
-            title: "دعوة زفاف محمد وندى",
-            text: "نتشرف بدعوتكم لحضور حفل زفافنا (محمد & ندى) — السبت 26 ديسمبر 2026",
-            url: window.location.href,
-          });
-        } else {
-          navigator.clipboard.writeText(window.location.href).then(() => {
-            alert("تم نسخ رابط الدعوة!");
-          });
+          navigator.share(shareData).catch(() => {});
+        } else if (navigator.clipboard) {
+          navigator.clipboard
+            .writeText(window.location.href)
+            .then(() => alert("تم نسخ رابط الدعوة!"))
+            .catch(() => {});
         }
       }
     </script>
